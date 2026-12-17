@@ -1108,6 +1108,13 @@
             <div class="sidebar-section-title mt-4">Itinerary Management</div>
             <ul class="sidebar-menu">
                 <li>
+                    <a href="{{ route('admin.travel-desk.index') }}" class="{{ request()->routeIs('admin.travel-desk.*') ? 'active' : '' }}">
+                        <i class="bi bi-journal-text main-icon"></i>
+                        <span>Travel Desk</span>
+                        <i class="bi bi-arrow-right nav-arrow"></i>
+                    </a>
+                </li>
+                <li>
                     <a href="{{ route('admin.itineraries.b2c.index') }}" class="{{ request()->routeIs('admin.itineraries.b2c.*') ? 'active' : '' }}">
                         <i class="bi bi-person-badge-fill main-icon"></i>
                         <span>B2C Templates &amp; Quotes</span>

@@ -1,0 +1,46 @@
+.travel-desk{--ink:#162820;--muted:#53685d;--line:#dce6de;--brand:#176b4d;--dark:#102e24;--bg:#f4f7f3;--white:#fff;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.travel-desk :is(h1,h2,h3,p){margin:0}
+.travel-desk :is(button,input,textarea,select){font:inherit}
+.travel-desk .desk-nav{display:flex;gap:6px;overflow:auto;margin-bottom:16px}
+.travel-desk .desk-nav button{border:0;border-radius:9px;padding:9px 13px;background:#e9f1eb;color:var(--ink);white-space:nowrap}
+.travel-desk .desk-nav button[aria-current=page]{background:var(--dark);color:white}
+.travel-desk .hero{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:clamp(17px,4vw,32px);border-radius:17px;background:repeating-radial-gradient(ellipse at 100% 5%,transparent 0 23px,#b8e9b11c 24px 25px,transparent 26px 43px),#15503c;color:white}
+.travel-desk .hero h1{font-size:clamp(1.65rem,4vw,2.6rem);letter-spacing:-.035em;color:inherit}
+.travel-desk .hero p{margin-top:5px;color:#e2eee6}
+.travel-desk .desk-actions,.travel-desk .desk-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.travel-desk .desk-row{justify-content:space-between}
+.travel-desk .desk-toolbar{margin:16px 0}
+.travel-desk .desk-toolbar input{flex:1 1 180px}
+.travel-desk .desk-toolbar select{width:auto;max-width:100%}
+.travel-desk .desk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.travel-desk .desk-card,.travel-desk .desk-empty{padding:15px;border:1px solid var(--line);border-radius:13px;background:white;overflow-wrap:anywhere}
+.travel-desk .desk-card h2{font-size:1.17rem;margin:5px 0}
+.travel-desk .desk-card .desk-actions{margin-top:10px}
+.travel-desk .desk-empty{margin-top:14px}
+.travel-desk .desk-column{background:#e8efe8;padding:12px;border-radius:13px}
+.travel-desk .desk-column h2{font-size:1.05rem;margin-bottom:12px}
+.travel-desk .desk-column .desk-card{margin-bottom:8px}
+.travel-desk .desk-chip{background:#e9f3e8;border-radius:25px;padding:3px 8px;font-size:.84rem;font-weight:650;color:#275440}
+.travel-desk .desk-muted{color:var(--muted)}
+.travel-desk .desk-btn{min-height:42px;padding:8px 12px;border:1px solid #bed1c4;border-radius:8px;background:white;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:650}
+.travel-desk .desk-btn.primary{background:var(--brand);color:white;border-color:transparent}
+.travel-desk .desk-btn.light{background:#d8f3ad;color:#153d2e;border-color:transparent}
+.travel-desk .desk-btn:disabled{opacity:.55}
+.travel-desk :is(input,select,textarea){width:100%;min-height:43px;border:1px solid #c7d7cd;border-radius:8px;padding:8px 10px;background:white;color:var(--ink)}
+.travel-desk textarea{resize:vertical;min-height:85px}
+.travel-desk label{display:grid;gap:5px;font-size:.9rem;font-weight:650}
+.travel-desk dialog{margin:auto;width:min(720px,calc(100% - 24px));max-height:calc(100vh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;color:var(--ink);box-shadow:0 20px 70px #102e2444}
+.travel-desk dialog::backdrop{background:#0a231db3}
+.travel-desk .desk-dialog-head{position:sticky;top:0;z-index:1;padding:13px 17px;background:white;border-bottom:1px solid var(--line)}
+.travel-desk .desk-dialog-head h2{font-size:1.25rem}
+.travel-desk .desk-dialog-content{padding:16px 17px}
+.travel-desk .desk-form,.travel-desk .desk-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.travel-desk .wide{grid-column:1/-1}
+.travel-desk output{display:block;background:#eaf5ea;border-radius:8px;padding:10px}
+.travel-desk pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;color:inherit;margin:6px 0 0}
+.travel-desk .desk-compare{padding:8px 0;border-top:1px solid var(--line)}
+.travel-desk #desk-notice{position:fixed;z-index:1100;bottom:16px;right:16px;max-width:calc(100% - 32px);padding:12px 16px;border-radius:9px;background:var(--dark);color:white}
+.travel-desk .desk-error{color:#8c211e}
+@media(max-width:1100px){.travel-desk .desk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.travel-desk .desk-grid,.travel-desk .desk-form{grid-template-columns:1fr}.travel-desk .hero{align-items:flex-start;flex-direction:column}}
+@media print{body:has(#desk-dialog[open]) *{visibility:hidden}#desk-dialog[open],#desk-dialog[open] *{visibility:visible}.travel-desk #desk-dialog{position:absolute;inset:0 auto auto 0;width:100%;max-height:none;border:0;box-shadow:none}.travel-desk #desk-dialog::backdrop,.travel-desk #desk-dialog button,.travel-desk #desk-dialog a{display:none}}

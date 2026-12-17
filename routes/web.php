@@ -80,6 +80,13 @@ Route::middleware('auth')->group(function () {
 
 // Admin CMS Routes (Protected)
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+    Route::prefix('travel-desk')->name('travel-desk.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\TravelDeskController::class, 'index'])->name('index');
+        Route::get('/data', [\App\Http\Controllers\Admin\TravelDeskController::class, 'show'])->name('data');
+        Route::put('/data', [\App\Http\Controllers\Admin\TravelDeskController::class, 'update'])->name('update');
+        Route::get('/fixed/{id}', [\App\Http\Controllers\Admin\TravelDeskController::class, 'fixed'])->whereNumber('id')->name('fixed');
+    });
+
     // Refresh the session token before submitting long-running admin forms.
     Route::get('/session-token', function () {
         return response()->json(['token' => csrf_token()]);
